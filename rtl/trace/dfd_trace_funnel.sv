@@ -70,6 +70,7 @@ module dfd_trace_funnel
 
   logic [$clog2(8):0]                       TR_TS_Ntrace_NumEnabled_Srcs, TR_TS_Ntrace_NumEnabled_Srcs_stg;
   logic [$clog2(8):0]                       TR_TS_Dst_NumEnabled_Srcs, TR_TS_Dst_NumEnabled_Srcs_stg;
+  logic                                     TR_TS_Dst_SrcEnabled_i_ANY, TR_TS_Ntrace_SrcEnabled_i_ANY;
   logic                                     trRamDataRdEn_ANY;
   logic                                     trdstRamDataRdEn_ANY;
   logic                                     CsrCs;
@@ -301,9 +302,11 @@ end
     TR_TS_Ntrace_NumEnabled_Srcs_stg = '0;
     TR_TS_Dst_NumEnabled_Srcs_stg = '0;
     for (int i=0; i<NUM_CORES; i++) begin
+      TR_TS_Dst_SrcEnabled_i_ANY = ~Trfunneldisinput_Pid_vector[i+8];
+      TR_TS_Ntrace_SrcEnabled_i_ANY = ~Trfunneldisinput_Pid_vector[i];
       /* verilator lint_off WIDTHEXPAND */
-      TR_TS_Ntrace_NumEnabled_Srcs_stg = $bits(TR_TS_Ntrace_NumEnabled_Srcs_stg)'(TR_TS_Ntrace_NumEnabled_Srcs_stg + $bits(TR_TS_Ntrace_NumEnabled_Srcs_stg)'(~Trfunneldisinput_Pid_vector[i]));
-      TR_TS_Dst_NumEnabled_Srcs_stg = $bits(TR_TS_Dst_NumEnabled_Srcs_stg)'(TR_TS_Dst_NumEnabled_Srcs_stg + $bits(TR_TS_Dst_NumEnabled_Srcs_stg)'(~Trfunneldisinput_Pid_vector[i+8]));
+      TR_TS_Ntrace_NumEnabled_Srcs_stg = $bits(TR_TS_Ntrace_NumEnabled_Srcs_stg)'(TR_TS_Ntrace_NumEnabled_Srcs_stg + $bits(TR_TS_Ntrace_NumEnabled_Srcs_stg)'(TR_TS_Ntrace_SrcEnabled_i_ANY));
+      TR_TS_Dst_NumEnabled_Srcs_stg = $bits(TR_TS_Dst_NumEnabled_Srcs_stg)'(TR_TS_Dst_NumEnabled_Srcs_stg + $bits(TR_TS_Dst_NumEnabled_Srcs_stg)'(TR_TS_Dst_SrcEnabled_i_ANY));
       /* verilator lint_on WIDTHEXPAND */
     end
   end
