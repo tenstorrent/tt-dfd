@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed 
 
 - Fixed Spyglass `W123` ("read but never set") for `debug_bus_aligned` in non-CLA variants by adding a passthrough assignment.
+- Fixed the enabled-source count in `dfd_trace_funnel.sv`: the 1-bit enable was inverted after being widened to the counter width, so each source added 14 or 15 instead of 0 or 1.
 
 ### Changed
 
